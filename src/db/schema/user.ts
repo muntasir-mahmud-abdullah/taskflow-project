@@ -5,5 +5,6 @@ export const userTable = pgTable("users", {
 	name: varchar({ length: 255 }).notNull(),
 	age: integer().notNull(),
 	email: varchar({ length: 255 }).notNull().unique(),
-    createdAt: timestamp('created_at',{withTimezone: true}).notNull().defaultNow()
+	phone: varchar({ length: 20 }).unique(),
+	createdAt: timestamp('created_at',{withTimezone: true}).notNull().defaultNow()
 });
