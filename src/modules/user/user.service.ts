@@ -14,8 +14,34 @@ export const createUser = async (payload: NewUser) => {
 	const user = await userRepository.createUser(payload);
 	return { ok: true as const, data: user };
 };
-export const updateUser = (payload: updatedUser, id: number) => {
-	return userRepository.updateUser(payload, id);
+export const updateUser = async (payload: updatedUser, id: number) => {
+	const existingUser = await getSingleUser(id);
+	if (!existingUser) {
+		return {
+			ok: false,
+			reason: "NOT_FOUND" as const,
+			error: "user not found",
+		};
+	}
+	if (payload.email !== undefined) {
+		const emailOwner = await userRepository.findUserByEmail(payload.email);
+		if (emailOwner && emailOwner.id !== id) {
+			return {
+				ok: false as const,
+				reason: "EMAIL_TAKEN" as const,
+				error: "email is already taken",
+			};
+		}
+	}
+	const updatedUser = await userRepository.updateUser(payload, id);
+	if (!updatedUser) {
+		return {
+			ok: false,
+			reason: "NOT_FOUND" as const,
+			error: "user not found",
+		};
+	}
+	return { ok: true as const, data: updatedUser };
 };
 export const deleteUser = (id: number) => {
 	return userRepository.deleteUser(id);

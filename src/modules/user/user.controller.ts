@@ -17,6 +17,7 @@ export const getSingleUser = async (req: Request, res: Response) => {
 			success: false,
 			message: "user not found",
 		});
+		return;
 	}
 	res.status(200).json({
 		success: true,
@@ -41,18 +42,19 @@ export const createUser = async (req: Request, res: Response) => {
 };
 export const updateUser = async (req: Request, res: Response) => {
 	const id = Number(req.params.id);
-	const updatedUser = await userService.updateUser(req.body, id);
-	if (!updatedUser) {
-		res.status(404).json({
+	const result = await userService.updateUser(req.body, id);
+	const statusCode = result.reason === "NOT_FOUND" ? 404 : 409;
+	if (!result.ok) {
+		res.status(statusCode).json({
 			success: false,
-			message: "User not found",
+			message: result.error,
 		});
 		return;
 	}
-	res.status(201).json({
+	res.status(200).json({
 		success: true,
 		message: "user updated successfully",
-		data: updatedUser,
+		data: result,
 	});
 };
 export const deleteUser = async (req: Request, res: Response) => {
@@ -67,7 +69,7 @@ export const deleteUser = async (req: Request, res: Response) => {
 	}
 	res.status(200).json({
 		success: true,
-		message: "Üser deleted successfully",
+		message: "User deleted successfully",
 		data: user,
 	});
 };
