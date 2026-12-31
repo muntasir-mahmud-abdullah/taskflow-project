@@ -1,5 +1,8 @@
 import * as userRepository from "../user/user.repository";
-import type { createUserInputType } from "./user.validation";
+import type {
+	createUserInputType,
+	updateUserInputType,
+} from "./user.validation";
 export const getAllUsers = () => {
 	return userRepository.getAllUsers();
 };
@@ -14,7 +17,7 @@ export const createUser = async (payload: createUserInputType) => {
 	const user = await userRepository.createUser(payload);
 	return { ok: true as const, data: user };
 };
-export const updateUser = async (payload: createUserInputType, id: number) => {
+export const updateUser = async (payload: updateUserInputType, id: number) => {
 	const existingUser = await getSingleUser(id);
 	if (!existingUser) {
 		return {

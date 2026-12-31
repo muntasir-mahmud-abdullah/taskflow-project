@@ -14,4 +14,10 @@ export const createUserSchema = z.object({
 		.max(255, "email is not valid"),
 });
 
+export const updateUserSchema = createUserSchema
+	.exactPartial()
+	.refine((data) => Object.keys(data).length > 0, {
+		error: "at least one field required to update user",
+	});
 export type createUserInputType = z.infer<typeof createUserSchema>;
+export type updateUserInputType = z.infer<typeof updateUserSchema>;
