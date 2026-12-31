@@ -13,3 +13,5 @@ export const createUserSchema = z.object({
 		.toLowerCase()
 		.max(255, "email is not valid"),
 });
+
+export type createUserInputType = z.infer<typeof createUserSchema>;

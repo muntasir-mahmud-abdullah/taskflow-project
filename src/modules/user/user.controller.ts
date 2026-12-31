@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { success, z } from "zod";
+import { z } from "zod";
 import * as userService from "./user.service";
 import { createUserSchema } from "./user.validation";
 
