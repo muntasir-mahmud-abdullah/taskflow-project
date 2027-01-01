@@ -5,6 +5,7 @@ import express, { type Request, type Response } from "express";
 import notFoundHandler from "./middlewares/notFoundHandler";
 
 import { userRoutes } from "./modules/user/user.route";
+import globalErrorHandler from './middlewares/globalErrorHandler';
 
 export const app = express();
 
@@ -27,3 +28,4 @@ app.get("/", (_req: Request, res: Response) => {
 });
 app.use("/api/users", userRoutes);
 app.use(notFoundHandler);
+app.use(globalErrorHandler)
