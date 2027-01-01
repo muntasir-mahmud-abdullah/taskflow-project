@@ -1,16 +1,9 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import { eq } from "drizzle-orm";
 import express, { type Request, type Response } from "express";
-import { db } from "./db";
-import { userTable } from "./db/schema/user";
-import {
-	createUser,
-	deleteUser,
-	getAllUsers,
-	getSingleUser,
-	updateUser,
-} from "./modules/user/user.repository";
+
+import notFoundHandler from "./middlewares/notFoundHandler";
+
 import { userRoutes } from "./modules/user/user.route";
 
 export const app = express();
@@ -32,4 +25,5 @@ app.get("/", (_req: Request, res: Response) => {
 		author: "PH",
 	});
 });
-app.use("/api/users",userRoutes);
+app.use("/api/users", userRoutes);
+app.use(notFoundHandler);
