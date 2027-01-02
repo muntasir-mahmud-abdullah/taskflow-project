@@ -31,16 +31,15 @@ export const getSingleUser = async (req: Request, res: Response) => {
 };
 export const createUser = async (req: Request, res: Response) => {
 	const result = await userService.createUser(req.body);
-	if (!result.ok) {
-		sendResponse(res, {
+	if (!result.data) {
+		return sendResponse(res, {
 			statusCode: 409,
 			success: false,
-			message: result.error,
+			message: "User Data not found",
 		});
-		return;
 	}
 
-	sendResponse(res, {
+	return sendResponse(res, {
 		statusCode: 201,
 		success: true,
 		message: "User created successfully",

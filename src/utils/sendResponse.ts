@@ -4,7 +4,7 @@ type ApiResponse<T> = {
 	success: boolean;
 	statusCode: number;
 	message: string;
-	data?: T | undefined;
+	data?: T ;
 	//biome-ignore lint: can be any type object or string
 	error?: any;
 };
